@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قائمة المستخدمين - شات يمن</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <h2>مرحبًا، <span id="uname"></span></h2>
+  <div id="list"></div>
+</div>
+<script>
+const me = JSON.parse(localStorage.getItem('user'));
+if(!me) location.href = 'login.html';
+document.getElementById('uname').innerText = me.username;
+fetch('/api/users').then(r=>r.json()).then(arr=>{
+  const list = document.getElementById('list');
+  arr.filter(u=>u.username!==me.username).forEach(u=>{
+    const d = document.createElement('div');
+    d.className='user-card';
+    d.textContent = u.username;
+    d.onclick = () => {
+      localStorage.setItem('chatWith', u.username);
+      location.href = 'chat.html';
+    };
+    list.appendChild(d);
+  });
+});
+</script>
+</body>
+</html>

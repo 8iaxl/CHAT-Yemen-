@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - شات يمن</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>تسجيل الدخول</h2>
+    <input id="uid" type="text" placeholder="اسم المستخدم" required>
+    <input id="password" type="password" placeholder="كلمة المرور" required>
+    <button onclick="login()">دخول</button>
+    <p class="note"><a href="signup.html">ليس لديك حساب؟ إنشاء حساب</a></p>
+    <p id="msg" class="error"></p>
+  </div>
+<script>
+async function login(){
+  const uid = document.getElementById('uid').value.trim();
+  const pw = document.getElementById('password').value;
+  const res = await fetch('/api/login', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ username: uid, password: pw })
+  });
+  const data = await res.json();
+  if(data.success){
+    localStorage.setItem('user', JSON.stringify(data.user));
+    location.href = 'index.html';
+  } else document.getElementById('msg').innerText = data.message;
+}
+</script>
+</body>
+</html>
